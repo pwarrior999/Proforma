@@ -1,0 +1,6 @@
+{
+  "name": "Proforma Invoice Generator",
+  "description": "A specialized proforma invoice generator with a design database and automated calculations for marble/tile business.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

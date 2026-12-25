@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@layer base {
+  /* Fix for html2canvas oklch parsing error in Tailwind v4 */
+  .invoice-capture-area {
+    background-color: rgb(255, 255, 255) !important;
+    color: rgb(15, 23, 42) !important;
+    box-shadow: none !important;
+
+    /* Redefine Tailwind v4 color variables as RGB to prevent oklch parsing errors */
+    --color-slate-50: rgb(248, 250, 252);
+    --color-slate-100: rgb(241, 245, 249);
+    --color-slate-200: rgb(226, 232, 240);
+    --color-slate-300: rgb(203, 213, 225);
+    --color-slate-400: rgb(148, 163, 184);
+    --color-slate-500: rgb(100, 116, 139);
+    --color-slate-600: rgb(71, 85, 105);
+    --color-slate-700: rgb(51, 65, 85);
+    --color-slate-800: rgb(30, 41, 59);
+    --color-slate-900: rgb(15, 23, 42);
+    
+    --color-indigo-50: rgb(238, 242, 255);
+    --color-indigo-100: rgb(224, 231, 255);
+    --color-indigo-600: rgb(79, 70, 229);
+    --color-indigo-700: rgb(67, 56, 202);
+    
+    --color-emerald-50: rgb(236, 253, 245);
+    --color-emerald-100: rgb(209, 250, 229);
+    --color-emerald-300: rgb(110, 231, 183);
+    --color-emerald-600: rgb(5, 150, 105);
+    --color-emerald-700: rgb(4, 120, 87);
+    --color-emerald-800: rgb(6, 95, 70);
+
+    --color-yellow-100: rgb(254, 249, 195);
+    --color-yellow-300: rgb(253, 224, 71);
+    --color-yellow-800: rgb(133, 77, 14);
+    
+    --color-red-100: rgb(254, 226, 226);
+    --color-red-200: rgb(254, 202, 202);
+    --color-red-600: rgb(220, 38, 38);
+    --color-red-700: rgb(185, 28, 28);
+    --color-white: rgb(255, 255, 255);
+  }
+
+  /* Manually override common colors used in invoice to hex/rgb for extra safety */
+  .invoice-capture-area .text-slate-900 { color: var(--color-slate-900) !important; }
+  .invoice-capture-area .text-slate-800 { color: var(--color-slate-800) !important; }
+  .invoice-capture-area .text-slate-700 { color: var(--color-slate-700) !important; }
+  .invoice-capture-area .text-slate-600 { color: var(--color-slate-600) !important; }
+  .invoice-capture-area .text-slate-500 { color: var(--color-slate-500) !important; }
+  .invoice-capture-area .text-slate-400 { color: var(--color-slate-400) !important; }
+  .invoice-capture-area .text-slate-300 { color: var(--color-slate-300) !important; }
+  
+  .invoice-capture-area .text-indigo-700 { color: var(--color-indigo-700) !important; }
+  .invoice-capture-area .text-indigo-600 { color: var(--color-indigo-600) !important; }
+  .invoice-capture-area .text-emerald-800 { color: var(--color-emerald-800) !important; }
+  .invoice-capture-area .text-emerald-700 { color: var(--color-emerald-700) !important; }
+  .invoice-capture-area .text-emerald-600 { color: var(--color-emerald-600) !important; }
+  .invoice-capture-area .text-yellow-800 { color: var(--color-yellow-800) !important; }
+  .invoice-capture-area .text-red-700 { color: var(--color-red-700) !important; }
+  .invoice-capture-area .text-red-600 { color: var(--color-red-600) !important; }
+  .invoice-capture-area .text-white { color: var(--color-white) !important; }
+
+  .invoice-capture-area .bg-white { background-color: var(--color-white) !important; }
+  .invoice-capture-area .bg-slate-900 { background-color: var(--color-slate-900) !important; }
+  .invoice-capture-area .bg-slate-100 { background-color: var(--color-slate-100) !important; }
+  .invoice-capture-area .bg-slate-50 { background-color: var(--color-slate-50) !important; }
+  .invoice-capture-area .bg-slate-50\/50 { background-color: rgba(248, 250, 252, 0.5) !important; }
+  .invoice-capture-area .bg-indigo-50\/50 { background-color: rgba(238, 242, 255, 0.5) !important; }
+  .invoice-capture-area .bg-emerald-50\/50 { background-color: rgba(236, 253, 245, 0.5) !important; }
+  .invoice-capture-area .bg-emerald-100 { background-color: var(--color-emerald-100) !important; }
+  .invoice-capture-area .bg-yellow-100 { background-color: var(--color-yellow-100) !important; }
+  .invoice-capture-area .bg-red-100 { background-color: var(--color-red-100) !important; }
+
+  .invoice-capture-area .border-slate-900 { border-color: var(--color-slate-900) !important; }
+  .invoice-capture-area .border-slate-300 { border-color: var(--color-slate-300) !important; }
+  .invoice-capture-area .border-slate-200 { border-color: var(--color-slate-200) !important; }
+  .invoice-capture-area .border-slate-100 { border-color: var(--color-slate-100) !important; }
+  .invoice-capture-area .border-emerald-300 { border-color: var(--color-emerald-300) !important; }
+  .invoice-capture-area .border-yellow-300 { border-color: var(--color-yellow-300) !important; }
+  .invoice-capture-area .border-red-200 { border-color: var(--color-red-200) !important; }
+  
+  .invoice-capture-area .divide-slate-100 > * + * { border-color: var(--color-slate-100) !important; }
+  .invoice-capture-area .divide-slate-50 > * + * { border-color: var(--color-slate-50) !important; }
+  
+  /* Reset any oklch variables that might be inherited or used by default */
+  .invoice-capture-area * {
+    --tw-text-opacity: 1 !important;
+    --tw-bg-opacity: 1 !important;
+    --tw-border-opacity: 1 !important;
+    --tw-shadow: 0 0 #0000 !important;
+    --tw-shadow-colored: 0 0 #0000 !important;
+    --tw-ring-color: transparent !important;
+    outline-color: currentColor !important;
+    box-shadow: none !important;
+  }
+}
